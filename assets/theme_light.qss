@@ -1,0 +1,163 @@
+/* ========== Fleet Manager Light Theme (Blue / Yellow) ========== */
+/* Subtle, professional light palette with uniform buttons and a
+   bulletproof QGroupBox title layout that never sits on the border. */
+
+/* -------- Base -------- */
+QWidget {
+    background: #f6f9ff;            /* app background */
+    color: #1c2d44;                  /* primary text */
+    font: 11pt "Segoe UI";
+}
+
+/* -------- Group boxes & titles (FINAL spacing fix) --------
+   The title uses a small "pill" background that visually cuts the border.
+   Extra margin & padding ensure content never collides with the title. */
+/* -------- Group boxes & titles (DPI‑safe final fix) -------- */
+/* -------- Group boxes & titles (FINAL guaranteed clean alignment) -------- */
+QGroupBox {
+    font-weight: 700;
+    border: 1px solid #c5d5f2;
+    border-radius: 8px;
+
+    margin-top: 22px;       /* more space above the frame */
+    padding-top: 20px;      /* pushes content down below the title pill */
+
+    background: #eaf1ff;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+
+    /* PERFECTED POSITION for your screenshot */
+    left: 14px;
+    top: -11px;             /* (critical value) moves pill fully above border */
+
+    /* Make pill large enough to fully cover border on both sides */
+    padding: 4px 18px;      /* (critical) previously not wide enough */
+    border-radius: 14px;    /* rounder -> no clipped corners on HiDPI */
+
+    background: #eaf1ff;    /* exact match with box background */
+    color: #1c2d44;
+
+    border: 1px solid #c5d5f2;   /* optional: remove if you want pill to blend */
+}
+
+/* -------- Buttons: blue with yellow text (uniform) -------- */
+QPushButton {
+    background: #215ca8;             /* normal */
+    color: #ffd84d;                  /* yellow label */
+    border: 1px solid #215ca8;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-weight: 700;
+}
+QPushButton:hover   { background: #2c6fca; border-color: #2c6fca; }
+QPushButton:pressed { background: #1a4b92; border-color: #1a4b92; }
+QPushButton:disabled{
+    background: #a3b9dd;
+    color: #f3f3f3;
+    border-color: #a3b9dd;
+}
+QPushButton:focus   { outline: none; border: 2px solid #ffcc33; }
+
+/* -------- Inputs (line/date/combo) -------- */
+QLineEdit, QDateEdit, QComboBox {
+    background: #eaf1ff;
+    color: #1c2d44;
+    border: 1px solid #c5d5f2;
+    border-radius: 6px;
+    padding: 5px 8px;
+    selection-background-color: #2c6fca;
+    selection-color: #ffffff;
+}
+QLineEdit[readOnly="true"] {
+    background: #f0f6ff;
+    color: #3d5270;
+}
+QDateEdit::drop-down, QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 22px;
+    border-left: 1px solid #c5d5f2;
+    background: #dbe8ff;
+}
+QComboBox QAbstractItemView {
+    background: #eaf1ff;
+    color: #1c2d44;
+    selection-background-color: #2c6fca;
+    selection-color: #ffffff;
+    border: 1px solid #c5d5f2;
+}
+
+/* -------- Tooltips -------- */
+QToolTip {
+    background: #eaf1ff;
+    color: #1c2d44;
+    border: 1px solid #c5d5f2;
+}
+
+/* -------- Lists & Tables -------- */
+QListWidget, QTableWidget {
+    background: #ffffff;
+    color: #1c2d44;
+    border: 1px solid #c5d5f2;
+    outline: none;
+    alternate-background-color: #f0f6ff;
+}
+QHeaderView::section {
+    background: #d4e3ff;
+    color: #1c2d44;
+    border: 1px solid #c5d5f2;
+    padding: 4px 6px;
+    font-weight: 700;
+}
+QTableWidget::item { padding: 4px 6px; }
+QTableWidget::item:selected, QListWidget::item:selected {
+    background: #2c6fca;
+    color: #ffffff;
+}
+QTableWidget::item:focus, QListWidget::item:focus {
+    outline: none;
+    border: 1px solid #ffcc33;
+}
+
+/* -------- ScrollBars (subtle) -------- */
+QScrollBar:vertical {
+    background: transparent;
+    width: 12px;
+    margin: 0;
+}
+QScrollBar::handle:vertical {
+    background: #c9d9f7;
+    min-height: 24px;
+    border-radius: 6px;
+    border: 1px solid #c5d5f2;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; background: none; }
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 12px;
+    margin: 0;
+}
+QScrollBar::handle:horizontal {
+    background: #c9d9f7;
+    min-width: 24px;
+    border-radius: 6px;
+    border: 1px solid #c5d5f2;
+}
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; background: none; }
+
+/* -------- Checkboxes (Audit) — high contrast in light theme -------- */
+QCheckBox::indicator {
+    width: 16px; height: 16px;
+    border: 1px solid #7aa1db;
+    background: #ffffff;
+    border-radius: 3px;
+}
+QCheckBox::indicator:checked {
+    border: 1px solid #215ca8;
+    background: #215ca8;
+    image: none;
+}

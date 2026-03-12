@@ -1,0 +1,171 @@
+# --- THEME: Sleek Blue / Yellow ---
+def apply_theme(qapp):
+    # You can tweak these core palette colors if you want different tones
+    core = {
+        "bg0": "#0b101a",   # app background (very dark blue-grey)
+        "bg1": "#0b2a55",   # cards, group boxes, inputs
+        "bg2": "#0d3366",   # hover / raised
+        "border": "#2a4161",
+        "ink": "#e8eef9",   # primary text
+        "inkSoft": "#c7d4ea",
+        "accent": "#ffd84d",  # YELLOW (brand)
+        "btnBlue": "#143d77",  # BUTTON BLUE (normal)
+        "btnBlueHi": "#1a4b92",# BUTTON BLUE (hover)
+        "btnBlueLo": "#0e2d59",# BUTTON BLUE (pressed)
+        "tableAlt": "#0a1f3f", # table alt row
+        "headerBlue": "#0b2a55",
+        "crit": "#e12d39",
+        "warn": "#ffd166"
+    }
+
+    qss = f"""
+    /* -------- Global -------- */
+    QWidget {{
+        background: {core['bg0']};
+        color: {core['ink']};
+        font: 11pt "Segoe UI";
+    }}
+
+    /* -------- Group boxes & titles -------- */
+    QGroupBox {{
+        font-weight: 700;
+        border: 1px solid {core['border']};
+        border-radius: 8px;
+        margin-top: 10px;
+        background: {core['bg1']};
+    }}
+    QGroupBox::title {{
+        subcontrol-origin: margin; left: 12px; top: -3px;
+        padding: 0 6px;
+        color: {core['ink']};
+        background: transparent;
+    }}
+
+    /* -------- Buttons (uniform) -------- */
+    QPushButton {{
+        background: {core['btnBlue']};
+        color: {core['accent']};
+        border: 1px solid {core['border']};
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-weight: 700;
+    }}
+    QPushButton:hover {{
+        background: {core['btnBlueHi']};
+    }}
+    QPushButton:pressed {{
+        background: {core['btnBlueLo']};
+    }}
+    QPushButton:disabled {{
+        background: #27364f;
+        color: #8c98ad;
+        border-color: #27364f;
+    }}
+    QPushButton:focus {{
+        outline: none;
+        border: 2px solid {core['accent']};
+    }}
+
+    /* -------- LineEdits / DateEdits / ComboBoxes -------- */
+    QLineEdit, QDateEdit, QComboBox {{
+        background: {core['bg1']};
+        color: {core['ink']};
+        border: 1px solid {core['border']};
+        border-radius: 6px;
+        padding: 5px 8px;
+        selection-background-color: {core['btnBlueHi']};
+        selection-color: {core['accent']};
+    }}
+    QLineEdit[readOnly="true"] {{
+        background: #0a2548;
+        color: {core['inkSoft']};
+    }}
+    QDateEdit::drop-down, QComboBox::drop-down {{
+        subcontrol-origin: padding;
+        subcontrol-position: top right;
+        width: 22px;
+        border-left: 1px solid {core['border']};
+        background: {core['bg2']};
+    }}
+    QComboBox QAbstractItemView {{
+        background: {core['bg1']};
+        color: {core['ink']};
+        selection-background-color: {core['btnBlueHi']};
+        selection-color: {core['accent']};
+        border: 1px solid {core['border']};
+    }}
+    QToolTip {{
+        background: {core['bg1']};
+        color: {core['ink']};
+        border: 1px solid {core['border']};
+    }}
+
+    /* -------- Lists & Tables -------- */
+    QListWidget, QTableWidget {{
+        background: {core['bg1']};
+        color: {core['ink']};
+        border: 1px solid {core['border']};
+        outline: none;
+    }}
+    QHeaderView::section {{
+        background: {core['headerBlue']};
+        color: {core['ink']};
+        border: 1px solid {core['border']};
+        padding: 4px 6px;
+        font-weight: 700;
+    }}
+    QTableWidget::item {{
+        padding: 4px 6px;
+    }}
+    QTableWidget::item:selected, QListWidget::item:selected {{
+        background: {core['btnBlueHi']};
+        color: {core['accent']};
+    }}
+    QTableWidget::item:focus, QListWidget::item:focus {{
+        outline: none;
+        border: 1px solid {core['accent']};
+    }}
+
+    /* Alternating rows (tables) */
+    QTableWidget {{
+        gridline-color: {core['border']};
+        alternate-background-color: {core['tableAlt']};
+    }}
+
+    /* -------- Splitters / Frames / Lines -------- */
+    QFrame[frameShape="4"] {{ /* HLine */
+        color: {core['border']};
+        background: {core['border']};
+        max-height: 1px;
+    }}
+
+    /* -------- ScrollBars (subtle) -------- */
+    QScrollBar:vertical {{
+        background: transparent;
+        width: 12px;
+        margin: 0 0 0 0;
+    }}
+    QScrollBar::handle:vertical {{
+        background: #22406a;
+        min-height: 24px;
+        border-radius: 6px;
+    }}
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
+        height: 0; background: none;
+    }}
+    QScrollBar:horizontal {{
+        background: transparent;
+        height: 12px;
+        margin: 0 0 0 0;
+    }}
+    QScrollBar::handle:horizontal {{
+        background: #22406a;
+        min-width: 24px;
+        border-radius: 6px;
+    }}
+    QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {{
+        width: 0; background: none;
+    }}
+    """
+
+    qapp.setStyleSheet(qss)
